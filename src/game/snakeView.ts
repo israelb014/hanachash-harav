@@ -40,7 +40,7 @@ function segmentGeometry(skin: SkinDef): THREE.BufferGeometry {
     start += list.length * 3;
   }
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.scale(SEG_R * 1.12, SEG_R * 0.92, SPACING * 0.82);
+  g.scale(SEG_R * 1.1, SEG_R * 0.9, SPACING * 1.02);
   g.computeVertexNormals();
   src.dispose();
   return g;

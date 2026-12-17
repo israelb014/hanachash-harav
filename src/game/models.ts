@@ -152,10 +152,10 @@ export function enemyModel(kind: EnemyKind): EnemyParts {
     body.add(cone(0.25, 0.6, 4), 0x15151c, { x: -0.45, y: 1.65, rz: 0.3 });
     const b = add(body);
     const eyes = new MB();
-    eyes.addGlow(new THREE.SphereGeometry(0.17, 8, 5), 0xff2a1a, { x: 0.3, y: 1.1, z: 0.66, sy: 0.55, rz: -0.35 });
-    eyes.addGlow(new THREE.SphereGeometry(0.17, 8, 5), 0xff2a1a, { x: -0.3, y: 1.1, z: 0.66, sy: 0.55, rz: 0.35 });
-    eyes.addGlow(new THREE.SphereGeometry(0.06, 6, 4), 0xffe0a0, { x: 0.3, y: 1.12, z: 0.8 });
-    eyes.addGlow(new THREE.SphereGeometry(0.06, 6, 4), 0xffe0a0, { x: -0.3, y: 1.12, z: 0.8 });
+    eyes.addGlow(new THREE.SphereGeometry(0.2, 8, 5), 0xff2a1a, { x: 0.3, y: 1.12, z: 0.86, sy: 0.55, sz: 0.5, rz: -0.35 });
+    eyes.addGlow(new THREE.SphereGeometry(0.2, 8, 5), 0xff2a1a, { x: -0.3, y: 1.12, z: 0.86, sy: 0.55, sz: 0.5, rz: 0.35 });
+    eyes.addGlow(new THREE.SphereGeometry(0.07, 6, 4), 0xffe0a0, { x: 0.3, y: 1.13, z: 0.95 });
+    eyes.addGlow(new THREE.SphereGeometry(0.07, 6, 4), 0xffe0a0, { x: -0.3, y: 1.13, z: 0.95 });
     const e = add(eyes);
     return { group, anim: (t) => { b.position.y = Math.sin(t * 3) * 0.08; e.position.y = b.position.y; e.scale.y = Math.sin(t * 0.7) > 0.97 ? 0.1 : 1; } };
   }

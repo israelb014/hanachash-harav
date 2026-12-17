@@ -140,8 +140,8 @@ export function buildWorld(world: number, R: number, obstacles: Obstacle[], seed
     for (let row = -20; row <= 20; row++) for (let col = -20; col <= 20; col++) {
       const x = col * w + (row % 2 ? w / 2 : 0), z = row * hr * 1.5;
       if (Math.hypot(x, z) > R + 0.6) continue;
-      const k = 0.88 + rng() * 0.2;
-      st.add(new THREE.CylinderGeometry(hr * 0.9 * k, hr * 0.94 * k, 0.3, 6), rng() < 0.3 ? pal.ground2 : pal.ground, { x: x + (rng() - 0.5) * 0.15, y: -0.12 + rng() * 0.06, z, ry: Math.PI / 6 + (rng() - 0.5) * 0.15 }, 0.12);
+      const k = 0.97 + rng() * 0.04;
+      st.add(new THREE.CylinderGeometry(hr * 0.93 * k, hr * 0.97 * k, 0.3, 6), rng() < 0.3 ? pal.ground2 : pal.ground, { x: x + (rng() - 0.5) * 0.15, y: -0.12 + rng() * 0.06, z, ry: (rng() - 0.5) * 0.06 }, 0.12);
     }
   } else {
     const g = groundDisk(R + 1.2, pal.ground, pal.ground2, seed + world, world === 1 ? 0.18 : 0.06);
@@ -195,7 +195,7 @@ export function buildWorld(world: number, R: number, obstacles: Obstacle[], seed
   group.add(outer);
   const prop = (i: number) => {
     const a = rng() * Math.PI * 2;
-    const r = R + 5 + rng() * 22;
+    const r = R + 9 + rng() * 24;
     const x = Math.sin(a) * r, z = Math.cos(a) * r;
     const s = 1.6 + rng() * 1.4;
     if (world === 0) st.merge(i % 3 ? treeModel(i, true) : conePineModel(i), { x, y: outerY, z, s: s * 1.5, ry: rng() * 6 });

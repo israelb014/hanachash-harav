@@ -29,7 +29,7 @@ for (const [n, name] of [[1, '03_forest'], [11, '04_desert'], [21, '05_snow'], [
   await wait(900);
   if (n === 1) await shot('03a_intro');
   await page.evaluate(() => { window.__hh.autopilot(true); window.__hh.invincible(true); });
-  await wait(6500);
+  await wait(10000);
   await shot(name);
 }
 await page.keyboard.press('Escape'); await wait(500); await shot('07_pause');

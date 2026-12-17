@@ -50,7 +50,7 @@ const ISLANDS: IslandDef[] = [
     deco: `${img('obstacle_cactus', 'deco" style="width:3rem;left:0%;top:30%')}${img('obstacle_cactus', 'deco" style="width:2.6rem;right:0%;top:14%')}${img('obstacle_desert_bones', 'deco" style="width:4.6rem;left:40%;top:40%')}${img('enemy_scorpion', 'deco" style="width:3.4rem;right:30%;top:-10%')}`,
     path: ROW },
   { x: 53.5, y: 22.5, w: 27.5, h: 17.5, shape: 'polygon(4% 36%, 18% 14%, 42% 4%, 68% 8%, 90% 20%, 98% 46%, 92% 74%, 70% 94%, 42% 97%, 16% 88%, 2% 64%)',
-    top: 'radial-gradient(ellipse at 55% 55%, rgba(255,120,30,.55), transparent 30%), repeating-linear-gradient(35deg, transparent 0 2.6rem, rgba(255,110,20,.75) 2.6rem 2.8rem), repeating-linear-gradient(-50deg, #3e3634 0 3rem, rgba(255,110,20,.75) 3rem 3.2rem)',
+    top: 'radial-gradient(ellipse at 55% 58%, rgba(255,140,40,.7), transparent 22%), repeating-linear-gradient(28deg, transparent 0 3.3rem, rgba(255,120,30,.8) 3.3rem 3.45rem), repeating-linear-gradient(97deg, transparent 0 4.1rem, rgba(255,120,30,.8) 4.1rem 4.25rem), repeating-linear-gradient(152deg, #3e3634 0 3.7rem, rgba(255,120,30,.8) 3.7rem 3.85rem)',
     side: 'linear-gradient(#3a2a24, #1c1210)', sign: 'עולם 4: לבה', signPos: 'right:34%;bottom:-2.6rem;background:linear-gradient(#c8502a,#8a2e16);border:.2rem solid #4a1608', node: 'n-lava',
     deco: `${img('obstacle_lava_rock', 'deco" style="width:4rem;right:-4%;top:-14%')}${img('obstacle_lava_rock', 'deco" style="width:3rem;left:42%;top:44%')}${img('enemy_fire_bat', 'deco" style="width:5rem;right:36%;top:-26%')}`,
     path: ROW },

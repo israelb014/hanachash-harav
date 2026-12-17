@@ -61,7 +61,7 @@ function labelTexture(points: number): THREE.Texture {
   c.width = 128; c.height = 64;
   const x = c.getContext('2d')!;
   x.font = '800 44px Heebo, sans-serif';
-  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.direction = 'ltr'; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.lineWidth = 8; x.strokeStyle = 'rgba(20,24,20,0.75)'; x.lineJoin = 'round';
   x.strokeText(`+${points}`, 64, 34);
   x.fillStyle = '#ffffff';
@@ -215,13 +215,13 @@ export class GameView {
     const s = g.snake;
     if (this.mode === 'demo') {
       const a = this.time * 0.05;
-      this.camPos.set(Math.sin(a) * 30, 17, Math.cos(a) * 30);
+      this.camPos.set(Math.sin(a) * 26, 15, Math.cos(a) * 26);
       this.camLook.set(0, -2, 0);
     } else {
       let diff = s.heading - this.camYaw;
       while (diff > Math.PI) diff -= Math.PI * 2;
       while (diff < -Math.PI) diff += Math.PI * 2;
-      this.camYaw += diff * Math.min(1, dt * 2.6);
+      this.camYaw += diff * Math.min(1, dt * 4.5);
       const narrow = this.camera.aspect < 1.4;
       const back = narrow ? 13 : 11.5, up = narrow ? 14 : 11.5;
       const want = new THREE.Vector3(s.x - Math.sin(this.camYaw) * back, up, s.z - Math.cos(this.camYaw) * back);

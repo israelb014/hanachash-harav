@@ -325,7 +325,7 @@ class App {
   private showTouch(): boolean { return this.p.settings.control === 'touch' || this.input.lastDevice === 'touch'; }
 
   private startDemo(): void {
-    const g = new Game(1 + Math.floor(Math.random() * 4) * 10, Date.now());
+    const g = new Game(1, Date.now());
     g.def = { ...g.def, target: 9999 };
     g.noHunger = true; g.invincible = true;
     this.demo = g;
@@ -457,7 +457,7 @@ class App {
     const c = this.hudCache;
     const root = this.els.hud;
     if (g.score !== c.score) { c.score = g.score; $('[data-score]', root).textContent = fmt(g.score); }
-    if (g.snake.length !== c.len) { c.len = g.snake.length; $('[data-len]', root).textContent = String(g.snake.length); }
+    if (g.snake.length !== c.len) { c.len = g.snake.length; $('[data-len]', root).textContent = String(Math.min(g.snake.length, g.def.target)); }
     if (this.p.coins !== c.coins) { c.coins = this.p.coins; $('[data-hcoins]', root).textContent = fmt(this.p.coins); }
     const h = Math.round(g.hunger * 200) / 200;
     if (h !== c.hunger) {
