@@ -1,0 +1,7 @@
+{
+  "appId": "com.ibfix.hanachashharav",
+  "appName": "הנחש הרעב",
+  "webDir": "dist-app",
+  "android": { "backgroundColor": "#0b1922", "allowMixedContent": false },
+  "plugins": { "CapacitorHttp": { "enabled": false } }
+}

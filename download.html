@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1922">
+  <title>הנחש הרעב — הורדה</title>
+  <meta name="description" content="הורדת המשחק הנחש הרעב ל-Windows, Linux ו-Android, או משחק ישר בדפדפן">
+  <meta property="og:title" content="הנחש הרעב">
+  <meta property="og:image" content="og.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+</head>
+<body class="dl">
+  <main>
+    <div class="logo-dl">
+      <img class="snake" src="assets/snake_full.png" alt="">
+      <div class="board"><div class="t">הנחש הרעב</div></div>
+      <img class="shead" src="assets/snake_head_front.png" alt="">
+    </div>
+    <p class="lead">משחק נחש תלת-ממדי: אוכלים פירות, גדלים, בורחים מאויבים — 40 שלבים בארבעה עולמות.</p>
+    <a class="btn orange big" id="play" href="./">שחק בדפדפן <img src="assets/icon_play.png" alt=""></a>
+    <div class="row">
+      <a class="btn wood" id="win" data-asset="Hanachash-Harav-Setup.exe" href="https://github.com/israelb014/hanachash-harav/releases/latest/download/Hanachash-Harav-Setup.exe"><span class="os">Windows</span><small>מתקין</small></a>
+      <a class="btn wood" id="linux" data-asset="Hanachash-Harav.AppImage" href="https://github.com/israelb014/hanachash-harav/releases/latest/download/Hanachash-Harav.AppImage"><span class="os">Linux</span><small>AppImage</small></a>
+      <a class="btn wood" id="android" data-asset="Hanachash-Harav.apk" href="https://github.com/israelb014/hanachash-harav/releases/latest/download/Hanachash-Harav.apk"><span class="os">Android</span><small>APK</small></a>
+    </div>
+    <p class="ver" id="ver">&nbsp;</p>
+    <div class="items"><img src="assets/food_apple.png" alt=""><img src="assets/food_watermelon.png" alt=""><img src="assets/food_berries.png" alt=""><img src="assets/enemy_scorpion.png" alt=""><img src="assets/enemy_wolf.png" alt=""><img src="assets/enemy_fire_bat.png" alt=""></div>
+  </main>
+  <script type="module" src="/src/download.ts"></script>
+</body>
+</html>

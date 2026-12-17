@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">הנחש הרעב</string>
+    <string name="title_activity_main">הנחש הרעב</string>
+    <string name="package_name">com.ibfix.hanachashharav</string>
+    <string name="custom_url_scheme">com.ibfix.hanachashharav</string>
+</resources>
