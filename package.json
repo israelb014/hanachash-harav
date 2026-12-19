@@ -1,6 +1,6 @@
 {
   "name": "hanachash-harav",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "הנחש הרעב - משחק נחש תלת-ממדי",
   "author": "IB Fix",
   "license": "MIT",
@@ -8,7 +8,10 @@
   "type": "module",
   "main": "electron/main.cjs",
   "homepage": "https://israelb014.github.io/hanachash-harav/",
-  "repository": { "type": "git", "url": "https://github.com/israelb014/hanachash-harav.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/israelb014/hanachash-harav.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && vite build --mode app",
@@ -43,20 +46,51 @@
   "build": {
     "appId": "com.ibfix.hanachashharav",
     "productName": "Hanachash Harav",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["dist-app/**/*", "electron/**/*", "package.json"],
-    "publish": [{ "provider": "github", "owner": "israelb014", "repo": "hanachash-harav", "releaseType": "release" }],
-    "win": { "target": ["nsis"], "icon": "build/icon.png", "artifactName": "Hanachash-Harav-Setup.${ext}" },
-    "nsis": { "oneClick": true, "perMachine": false, "shortcutName": "הנחש הרעב", "artifactName": "Hanachash-Harav-Setup.${ext}" },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist-app/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "israelb014",
+        "repo": "hanachash-harav",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Hanachash-Harav-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "הנחש הרעב",
+      "artifactName": "Hanachash-Harav-Setup.${ext}"
+    },
     "linux": {
-      "target": ["AppImage"],
+      "target": [
+        "AppImage"
+      ],
       "category": "Game",
       "icon": "build/icons",
       "artifactName": "Hanachash-Harav.${ext}",
       "maintainer": "IB Fix <noreply@ibfix.local>",
       "synopsis": "משחק נחש תלת-ממדי",
-      "desktop": { "Name": "Hanachash Harav" }
+      "desktop": {
+        "Name": "Hanachash Harav"
+      }
     },
-    "appImage": { "artifactName": "Hanachash-Harav.AppImage" }
+    "appImage": {
+      "artifactName": "Hanachash-Harav.AppImage"
+    }
   }
 }
