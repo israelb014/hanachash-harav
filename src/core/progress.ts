@@ -3,7 +3,8 @@ import { coinsFor, TOTAL_LEVELS } from './levels';
 import { SKINS, type SkinId } from './skins';
 
 export type ControlType = 'keyboard' | 'touch' | 'pad';
-export interface Settings { music: boolean; sfx: boolean; vibe: boolean; control: ControlType; lang: 'he' }
+export type QualitySetting = 'auto' | 'low' | 'medium' | 'high';
+export interface Settings { music: boolean; sfx: boolean; vibe: boolean; control: ControlType; lang: 'he'; quality: QualitySetting }
 export interface Progress {
   v: 1;
   coins: number;
@@ -19,7 +20,7 @@ export function defaultProgress(control: ControlType = 'keyboard'): Progress {
     v: 1, coins: 0,
     stars: new Array(TOTAL_LEVELS).fill(0), best: new Array(TOTAL_LEVELS).fill(0),
     owned: ['classic'], skin: 'classic',
-    settings: { music: true, sfx: true, vibe: true, control, lang: 'he' },
+    settings: { music: true, sfx: true, vibe: true, control, lang: 'he', quality: 'auto' },
   };
 }
 
@@ -46,6 +47,7 @@ export function parseProgress(raw: string | null, control: ControlType = 'keyboa
         music: s.music !== false, sfx: s.sfx !== false, vibe: s.vibe !== false,
         control: s.control === 'touch' || s.control === 'pad' || s.control === 'keyboard' ? s.control : control,
         lang: 'he',
+        quality: s.quality === 'low' || s.quality === 'medium' || s.quality === 'high' ? s.quality : 'auto',
       },
     };
   } catch { return d; }

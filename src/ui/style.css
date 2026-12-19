@@ -13,6 +13,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #08121a; col
 .screen.on { display: block; animation: fadein .25s ease-out; }
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; }
 @keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
+.screen.on .panel { animation: pop .32s cubic-bezier(.3, 1.4, .5, 1) both; }
+.screen.on .cards .card { animation: pop .3s cubic-bezier(.3, 1.4, .5, 1) both; }
+.screen.on .cards .card:nth-child(2) { animation-delay: .04s } .screen.on .cards .card:nth-child(3) { animation-delay: .08s } .screen.on .cards .card:nth-child(4) { animation-delay: .12s }
 @keyframes pop { 0% { transform: scale(.7); opacity: 0 } 70% { transform: scale(1.04); opacity: 1 } 100% { transform: scale(1) } }
 button { font-family: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
 .ai { display: inline-block; object-fit: contain; pointer-events: none; }
@@ -120,7 +123,7 @@ body.pad [data-nav]:focus, body.keys [data-nav]:focus { box-shadow: 0 0 0 .3rem 
 .touch.down { background: rgba(255, 255, 255, .34); transform: scale(.94); }
 .touch.l { left: 2.6rem; } .touch.r { right: 2.6rem; }
 body.small-screen .touch { width: max(8rem, 96px); height: max(8rem, 96px); }
-.pop { position: absolute; font-weight: 900; font-size: 2.2rem; color: #fff; text-shadow: 0 .15rem 0 rgba(0, 0, 0, .5), 0 0 .6rem rgba(0, 0, 0, .5); pointer-events: none; animation: rise 1s ease-out forwards; transform: translate(-50%, -50%); }
+.pop { position: absolute; font-weight: 900; font-size: 2.2rem; color: #fff; text-shadow: 0 .15rem 0 rgba(0, 0, 0, .5), 0 0 .6rem rgba(0, 0, 0, .5); pointer-events: none; direction: ltr; unicode-bidi: isolate; animation: rise 1s ease-out forwards; transform: translate(-50%, -50%); }
 @keyframes rise { to { margin-top: -5rem; opacity: 0 } }
 .banner { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; animation: pop .35s ease-out; }
 .banner .big { font-size: 5.5rem; font-weight: 900; color: #fff; text-shadow: 0 .3rem 0 rgba(0, 0, 0, .45), 0 0 1.5rem rgba(0, 0, 0, .5); }

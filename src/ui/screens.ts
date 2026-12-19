@@ -182,6 +182,7 @@ export function settingsHtml(s: Progress['settings'], version: string): string {
       <div class="srow"><span class="lab">${I.sound} צלילים</span>${sw('sfx', s.sfx)}</div>
       <div class="srow"><span class="lab">${I.vibrate} רטט</span>${sw('vibe', s.vibe)}</div>
       <div class="srow"><span class="lab">סוג בקרה</span><div class="seg">${seg('keyboard', 'מקלדת', I.keyboard)}${seg('touch', 'מגע', I.touch)}${seg('pad', 'שלט', I.pad)}</div></div>
+      <div class="srow"><span class="lab">${I.monitor} גרפיקה</span><div class="seg">${(['auto', 'low', 'medium', 'high'] as const).map((q) => `<button class="${s.quality === q ? 'on' : ''}" data-nav data-quality="${q}">${({ auto: 'אוטומטי', low: 'נמוכה', medium: 'בינונית', high: 'גבוהה' })[q]}</button>`).join('')}</div></div>
       <div class="srow"><span class="lab">${I.globe} שפה</span><button class="select" data-nav data-act="lang">עברית ${I.caret}</button></div>
     </div>
     <div class="acts">

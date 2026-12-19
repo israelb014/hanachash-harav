@@ -10,7 +10,8 @@ import { Game } from './core/game';
 import { level, starsFor, TOTAL_LEVELS } from './core/levels';
 import { buySkin, completeLevel, defaultProgress, parseProgress, type Progress, recordScore } from './core/progress';
 import { skin, SKINS, type SkinId } from './core/skins';
-import { GameView } from './game/view';
+import { detectQuality, GameView, type Quality } from './game/view';
+import { loadProps } from './game/props';
 import { focusEl, Input, type NavDir, spatialNav } from './input';
 import { checkUpdates, exitApp, installDesktopUpdate, isTouch, loadRaw, onBackButton, openExternal, platform, saveRaw, type UpdateOffer, VERSION, vibrate, wantFullscreen } from './platform/platform';
 import { I, img, SVG_DEFS } from './ui/icons';
@@ -44,6 +45,10 @@ class App {
   private thumbs: Record<string, string> = {};
   private turning = 0;
   private draftSettings: Progress['settings'] | null = null;
+  private forcedQuality = false;
+  private fpsT = 0; private fpsN = 0; private slowSecs = 0;
+  /** fps measured over the last second (test hook too) */
+  fps = 60;
   private lastCount = -1;
   private warnT = 0;
   private hudCache = { score: -1, len: -1, hunger: -1, coins: -1 };
@@ -83,6 +88,10 @@ class App {
     audio.setMusic(this.p.settings.music);
     audio.setSfx(this.p.settings.sfx);
     await document.fonts.load('800 40px Heebo').catch(() => undefined);
+    await loadProps();
+    const qp = new URLSearchParams(location.search).get('quality');
+    this.forcedQuality = qp === 'low' || qp === 'medium' || qp === 'high';
+    this.view.setQuality(this.forcedQuality ? (qp as Quality) : this.p.settings.quality === 'auto' ? detectQuality(this.view.renderer) : this.p.settings.quality);
     this.startDemo();
     this.show('title');
     const loading = document.getElementById('loading');
@@ -196,6 +205,11 @@ class App {
       if (k === 'vibe' && this.draftSettings.vibe) vibrate(40);
       return;
     }
+    if (t.dataset.quality && this.draftSettings) {
+      this.draftSettings.quality = t.dataset.quality as Progress['settings']['quality'];
+      t.parentElement!.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === t));
+      return;
+    }
     if (t.dataset.control && this.draftSettings) {
       this.draftSettings.control = t.dataset.control as Progress['settings']['control'];
       t.parentElement!.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === t));
@@ -254,7 +268,11 @@ class App {
     this.show('settings');
   }
   private closeSettings(save: boolean): void {
-    if (save && this.draftSettings) { this.p.settings = this.draftSettings; this.save(); }
+    if (save && this.draftSettings) {
+      const qc = this.draftSettings.quality !== this.p.settings.quality;
+      this.p.settings = this.draftSettings; this.save();
+      if (qc && !this.forcedQuality) this.view.setQuality(this.p.settings.quality === 'auto' ? detectQuality(this.view.renderer) : this.p.settings.quality);
+    }
     audio.setMusic(this.p.settings.music); audio.setSfx(this.p.settings.sfx);
     if (this.settingsFrom === 'pause' && this.game) {
       this.els.settings.classList.remove('on');
@@ -473,6 +491,7 @@ class App {
     const dt = Math.min(0.05, Math.max(0, (now - this.last) / 1000));
     this.last = now;
     this.input.poll(now);
+    this.autoQuality(dt);
     if (this.screen === 'game' && this.game) this.tickGame(dt);
     else if (this.demo && (this.screen === 'title' || this.screen === 'settings')) {
       this.demo.step(dt, autopilot(this.demo));
@@ -483,6 +502,20 @@ class App {
       if (box.width > 0) this.preview.live(dt, box.width, box.height);
     } else if (($('#gl') as HTMLElement).style.visibility !== 'hidden') this.view.frame(this.screen === 'game' && this.phase === 'paused' ? 0 : dt);
     requestAnimationFrame((t) => this.loop(t));
+  }
+
+  /** Auto quality: while playing, drop one level after ~4 s under 45 fps (only when the setting is "auto"). */
+  private autoQuality(dt: number): void {
+    this.fpsT += dt; this.fpsN++;
+    if (this.fpsT < 1) return;
+    this.fps = this.fpsN / this.fpsT; this.fpsT = 0; this.fpsN = 0;
+    const playing = this.screen === 'game' && this.phase !== 'paused' && !document.hidden;
+    if (this.forcedQuality || this.p.settings.quality !== 'auto' || !playing) { this.slowSecs = 0; return; }
+    this.slowSecs = this.fps < 45 ? this.slowSecs + 1 : 0;
+    if (this.slowSecs >= 4 && this.view.quality !== 'low') {
+      this.view.setQuality(this.view.quality === 'high' ? 'medium' : 'low');
+      this.slowSecs = 0;
+    }
   }
 
   private tickGame(dt: number): void {
@@ -531,7 +564,7 @@ app.init();
 // test / debug hooks (used by the end-to-end test)
 (window as unknown as Record<string, unknown>).__hh = {
   app,
-  state: () => ({ screen: app.screen, phase: app.phase, level: app.levelN, score: app.game?.score ?? 0, length: app.game?.snake.length ?? 0, hunger: app.game?.hunger ?? 0, coins: app.p.coins, stars: app.p.stars.slice(), version: VERSION, platform: platform() }),
+  state: () => ({ screen: app.screen, phase: app.phase, level: app.levelN, score: app.game?.score ?? 0, length: app.game?.snake.length ?? 0, hunger: app.game?.hunger ?? 0, coins: app.p.coins, stars: app.p.stars.slice(), version: VERSION, platform: platform(), fps: Math.round(app.fps), quality: app.view.quality }),
   autopilot: (on: boolean) => { app.autopilot = on; },
   invincible: (on: boolean) => { if (app.game) { app.game.invincible = on; app.game.noHunger = on; } },
   start: (n: number) => app.startLevel(n),

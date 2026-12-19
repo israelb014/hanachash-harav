@@ -24,6 +24,7 @@ export const I = {
   touch: s(`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 11V5a1.6 1.6 0 0 1 3.2 0v5l5.3 1.3a2 2 0 0 1 1.5 2.3L18 20H10l-4-5.2a1.5 1.5 0 0 1 2.3-1.9L9 14z"/><path ${st} stroke-width="1.6" d="M6.3 6.5a4.5 4.5 0 0 1 8.6-1"/>`),
   pad: s(`<path fill="currentColor" d="M7 7h10a5 5 0 0 1 4.8 6.4l-1.2 4A2.5 2.5 0 0 1 16.4 18L14.5 15h-5l-1.9 3a2.5 2.5 0 0 1-4.2-.6l-1.2-4A5 5 0 0 1 7 7z"/><path stroke="#5a3a22" stroke-width="1.6" d="M7 10v4M5 12h4"/><circle cx="16" cy="11" r="1.1" fill="#5a3a22"/><circle cx="18" cy="13" r="1.1" fill="#5a3a22"/>`),
   globe: s(`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>`),
+  monitor: s(`<rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M8 20h8M12 16v4"/>`),
   caret: s(`<path fill="currentColor" d="m6 9 6 6 6-6z"/>`),
   cart: s(`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M2 4h3l2.2 10.5h11L21 7H6"/><circle cx="9" cy="19" r="1.7" fill="currentColor"/><circle cx="17" cy="19" r="1.7" fill="currentColor"/>`),
   ruler: s(`<path fill="#7cc142" stroke="#2f6a1c" stroke-width="1.2" d="M3 16 16 3l5 5L8 21z"/><path stroke="#2f6a1c" stroke-width="1.4" d="m7 12 2 2m1-5 2 2m1-5 2 2"/>`),

@@ -11,7 +11,7 @@ function hash(i: number) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; r
 
 /** Segment geometry with three material groups: main skin, stripe pattern, belly. */
 function segmentGeometry(skin: SkinDef): THREE.BufferGeometry {
-  const src = new THREE.IcosahedronGeometry(1, 1); // polyhedra are already non-indexed
+  const src = new THREE.IcosahedronGeometry(1, 2); // polyhedra are already non-indexed
   const p = src.attributes.position;
   const tris: { role: number; v: number[] }[] = [];
   for (let f = 0; f < p.count / 3; f++) {
